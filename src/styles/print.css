@@ -1,0 +1,37 @@
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .chrome-header,
+  .chapter-dots,
+  .scroll-progress-hairline,
+  .ambient-beam-canvas,
+  .no-print,
+  .story-main {
+    display: none !important;
+  }
+
+  .resume-dialog {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .dialog-surface {
+    padding: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .ats-document {
+    border: none !important;
+    padding: 0 !important;
+  }
+}

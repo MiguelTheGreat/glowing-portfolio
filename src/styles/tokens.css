@@ -1,0 +1,106 @@
+:root {
+  /* Typography: Expressive Editorial Serif + Warm Humanist Sans */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Light-to-Dark-to-Glow Narrative Palette */
+  --bg-daylight: #f6f4ef;
+  --bg-dusk: #171b24;
+  --bg-obsidian: #0e1116;
+  --bg-glass-chamber: #10111a;
+  --bg-warm-charcoal: #171310;
+  --bg-dawn: #f8efe2;
+  --bg-studio: #faf6ee;
+
+  /* High-Contrast Ink & Muted Tokens (>= 4.5:1 AA) */
+  --ink-light: #161618;
+  --ink-light-muted: #4b4b52;
+  --ink-dark: #f4f1ea;
+  --ink-dark-muted: #b8bac4;
+
+  /* Spectral Accents (380nm -> 700nm) */
+  --accent-silicon: #8fb8ff;
+  --accent-sovereignty: #58d5c9;
+  --accent-materiality: #b8abff;
+  --accent-warmth: #e8a85a;
+  --accent-dawn-ink: #8f4e16;
+
+  /* Hairlines & Radii */
+  --hairline-light: rgba(22, 22, 24, 0.14);
+  --hairline-dark: rgba(244, 241, 234, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Z-Layers */
+  --z-backdrop: 1;
+  --z-canvas: 6;
+  --z-stage: 10;
+  --z-content: 18;
+  --z-chrome: 40;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-daylight);
+  color: var(--ink-light);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: var(--ink-light);
+  color: var(--bg-daylight);
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-warmth);
+  outline-offset: 3px;
+}
