@@ -1,152 +1,88 @@
-export interface FilmAct {
+export interface RouteMilestone {
   id: string;
-  actNumber: string;
-  sceneTitle: string;
-  timeOfNight: string;
-  align: 'left' | 'right' | 'center';
-  theme: 'dark' | 'light';
-  /** Normalized scroll range [start, end] within the short film (0..1) */
-  range: [number, number];
-  frequencyHz: number;
-  stanzas: {
-    id: string;
-    lead: string;
-    italic?: string;
-    body: string;
-    whisper?: string;
-  }[];
+  zoneId: string;
+  zoneLabel: string;
+  signKind: 'overpass' | 'alley' | 'platform' | 'bridge' | 'hilltop';
+  worldX: number;
+  title: string;
+  subtitle: string;
+  detailLine: string;
+  projectIds: string[];
+  isClimax?: boolean;
 }
 
 export interface ChapterNavItem {
   id: string;
   label: string;
-  time: string;
+  zone: string;
+  progress: number;
 }
 
+export const ROUTE_LENGTH = 152;
+
 export const CHAPTERS: ChapterNavItem[] = [
-  { id: 'act-dusk', label: 'I · Copper Dusk', time: '6:12 PM' },
-  { id: 'act-river', label: 'II · The Silent Crossing', time: '9:40 PM' },
-  { id: 'act-rain', label: 'III · The Rainy Glass City', time: '12:18 AM' },
-  { id: 'act-room', label: 'IV · The Amber Room', time: '2:45 AM' },
-  { id: 'act-dawn', label: 'V · Sunrise Desk', time: '5:52 AM' },
-  { id: 'open-studio', label: 'Epilogue · The Work', time: 'Morning' },
+  { id: 'zone-overpass', label: '01 · Dusk Overpass', zone: 'DLSU CpE · PCB & SAP-1', progress: 0.02 },
+  { id: 'zone-alley', label: '02 · Rainy Alley', zone: 'FSL Wearable-Vision Thesis', progress: 0.25 },
+  { id: 'zone-platform', label: '03 · Flooded Platform', zone: 'Collecto & IRBY Local-First', progress: 0.48 },
+  { id: 'zone-bridge', label: '04 · Bridge Downpour', zone: 'Stanza · Lumina · UglyFood', progress: 0.71 },
+  { id: 'zone-hilltop', label: '05 · Sunrise Hilltop', zone: 'ACCESS DLSU & Resume', progress: 0.94 },
 ];
 
-export const FILM_ACTS: FilmAct[] = [
+export const ROUTE_MILESTONES: RouteMilestone[] = [
   {
-    id: 'act-dusk',
-    actNumber: 'Act I',
-    sceneTitle: 'Copper Dusk',
-    timeOfNight: '6:12 PM',
-    align: 'left',
-    theme: 'dark',
-    range: [0, 0.2],
-    frequencyHz: 293.66, // D4
-    stanzas: [
-      {
-        id: 'dusk-1',
-        lead: 'Before a machine ever thinks,',
-        italic: 'a small light has to wake up.',
-        body: 'I grew up taking quiet things apart just to see what made them warm. Not to break them—only to find the exact seam where cold metal starts to feel alive.',
-        whisper: 'Scroll gently. A small paper lantern is waking up.',
-      },
-      {
-        id: 'dusk-2',
-        lead: 'Down at the copper floor,',
-        italic: 'there is nowhere to hide.',
-        body: 'Every board I solder, every clock cycle I trace in the quiet hours, teaches the same humility: if the foundation is noisy, nothing built above it will ever feel peaceful.',
-      },
-    ],
+    id: 'milestone-overpass',
+    zoneId: 'zone-overpass',
+    zoneLabel: 'ZONE 01 · ELEVATED DUSK OVERPASS',
+    signKind: 'overpass',
+    worldX: 14,
+    title: 'DLSU–MANILA · BS CpE',
+    subtitle: 'PIC16F877A 4-LAYER PCB · SAP-1 BUS SIMULATOR',
+    detailLine: "Consistent Dean's Lister — copper planes, 8-bit W-bus T-states, and embedded foundations.",
+    projectIds: ['pic16f877a-dev-board', 'sap1-computer-simulator'],
   },
   {
-    id: 'act-river',
-    actNumber: 'Act II',
-    sceneTitle: 'The Silent Crossing',
-    timeOfNight: '9:40 PM',
-    align: 'right',
-    theme: 'dark',
-    range: [0.2, 0.4],
-    frequencyHz: 329.63, // E4
-    stanzas: [
-      {
-        id: 'river-1',
-        lead: 'Not every voice arrives as sound.',
-        italic: 'Some speak only in motion.',
-        body: 'Out over the dark water, the lantern drifts past fireflies tracing arcs in the air—the shape of a hand turning a quiet gesture into meaning. Good engineering begins when you stop talking and start paying attention.',
-      },
-      {
-        id: 'river-2',
-        lead: 'A bridge is only honest',
-        italic: 'when both sides can cross it.',
-        body: 'Whether it is a sensor listening to a wrist or a camera reading a movement in real time, the point was never the cleverness of the model. The point was someone finally being understood.',
-      },
-    ],
+    id: 'milestone-alley',
+    zoneId: 'zone-alley',
+    zoneLabel: 'ZONE 02 · WET NEON-DEAD ALLEYWAY',
+    signKind: 'alley',
+    worldX: 46,
+    title: 'FSL SIGN RECOGNITION',
+    subtitle: 'ESP32 6-DOF IMU · PYTORCH CNN-LSTM · ANDROID',
+    detailLine: 'Ongoing thesis fusing wearable inertial telemetry with mobile vision to translate Filipino Sign Language.',
+    projectIds: ['fsl-sign-recognition'],
   },
   {
-    id: 'act-rain',
-    actNumber: 'Act III',
-    sceneTitle: 'The Rainy Glass City',
-    timeOfNight: '12:18 AM',
-    align: 'left',
-    theme: 'dark',
-    range: [0.4, 0.62],
-    frequencyHz: 392.0, // G4
-    stanzas: [
-      {
-        id: 'rain-1',
-        lead: 'Midnight rain hits the glass.',
-        italic: 'Half the city blinks dark.',
-        body: 'Too much modern software is fragile—one broken signal, one distant server sleeping, and the room goes cold. I don’t want to build things that abandon people the moment the storm rolls in.',
-      },
-      {
-        id: 'rain-2',
-        lead: 'Keep the flame inside the room.',
-        italic: 'Let it belong to the hands that hold it.',
-        body: 'A clinic desk still running when the line drops. A music log that remembers every late-night track without asking a cloud for permission. Quiet resilience is a form of kindness.',
-      },
-    ],
+    id: 'milestone-platform',
+    zoneId: 'zone-platform',
+    zoneLabel: 'ZONE 03 · FLOODED TRAIN PLATFORM',
+    signKind: 'platform',
+    worldX: 78,
+    title: 'COLLECTO · IRBY LEDGER',
+    subtitle: 'LOCAL-FIRST ANDROID / RUST TAURI · AES-256-GCM LAN',
+    detailLine: 'Rootless playback state machine with Liquid Glass AGSL + offline multi-device clinic odontogram.',
+    projectIds: ['collecto', 'irby-dental-ledger'],
   },
   {
-    id: 'act-room',
-    actNumber: 'Act IV',
-    sceneTitle: 'The Amber Room',
-    timeOfNight: '2:45 AM',
-    align: 'right',
-    theme: 'dark',
-    range: [0.62, 0.82],
-    frequencyHz: 440.0, // A4
-    stanzas: [
-      {
-        id: 'room-1',
-        lead: 'Through an open window,',
-        italic: 'the rain softens to a whisper.',
-        body: 'Inside, the lantern settles near drifting sheets of paper and frosted glass. This is where precision turns into craft—where a spring curve breathes, ink blooms slowly, and a screen stops shouting.',
-      },
-      {
-        id: 'room-2',
-        lead: 'Software should feel like a favorite book',
-        italic: 'left open under a warm lamp.',
-        body: 'You should be able to feel the weight of a page turning, the clarity of a hairline, the calm of a tool that respects your attention instead of stealing it.',
-      },
-    ],
+    id: 'milestone-bridge',
+    zoneId: 'zone-bridge',
+    zoneLabel: 'ZONE 04 · STEEL BRIDGE DOWNPOUR',
+    signKind: 'bridge',
+    worldX: 112,
+    title: 'STANZA · LUMINA · UGLYFOOD',
+    subtitle: 'DESIGN ENGINEERING · EDGE OF SURVIVAL · MOTION CRAFT',
+    detailLine: 'Refusing to let craft go dark — interactive poetry houses, museum design systems, and rescued-harvest AI.',
+    projectIds: ['stanza', 'lumina-design-system', 'uglyfood-ai', 'edge-of-survival'],
+    isClimax: true,
   },
   {
-    id: 'act-dawn',
-    actNumber: 'Act V',
-    sceneTitle: 'Sunrise Desk',
-    timeOfNight: '5:52 AM',
-    align: 'center',
-    theme: 'light',
-    range: [0.82, 1.0],
-    frequencyHz: 523.25, // C5
-    stanzas: [
-      {
-        id: 'dawn-1',
-        lead: 'Light only matters',
-        italic: 'when it reaches someone else’s desk.',
-        body: 'Every late night spent learning—tracing circuits, writing reviewers, building shared archives for the next batch of engineers—was always about leaving the porch light on for whoever walks in after me.',
-        whisper: 'Morning has arrived. The studio is open below.',
-      },
-    ],
+    id: 'milestone-hilltop',
+    zoneId: 'zone-hilltop',
+    zoneLabel: 'ZONE 05 · SUNRISE HILLTOP',
+    signKind: 'hilltop',
+    worldX: 142,
+    title: 'ACCESS DLSU · AVP ACADEMICS',
+    subtitle: 'CENTRALIZED REPOSITORIES · PEER TUTORIALS · RESEARCH',
+    detailLine: 'Delivering light to the next batch of Computer Engineering students — full archive & ATS resume unlocked below.',
+    projectIds: [],
   },
 ];

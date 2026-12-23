@@ -210,7 +210,7 @@ export function MartiniExplorer({ onInspectProject, onOpenResume }: MartiniExplo
 
           <div className="footer-colophon">
             <span>© {new Date().getFullYear()} {PROFILE.fullName}</span>
-            <span>The Paper Lantern · Copper Dusk to Morning Light</span>
+            <span>The Blackout Runner · Dusk Overpass to Sunrise Hilltop</span>
           </div>
         </footer>
       </div>

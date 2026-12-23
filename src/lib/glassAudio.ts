@@ -1,11 +1,16 @@
 /**
- * Opt-in procedural Web Audio "Lantern & Rain" harmonic soundscape.
- * Stays completely silent until the visitor explicitly clicks Sound On.
+ * Opt-in Layered Anime Soundscape:
+ * - Procedural rain ambience (intensifies dynamically on the bridge downpour)
+ * - Rhythmic boot footsteps synced to the Noir Wanderer's real stride phase
+ * - Subtle brass lantern clink & warm sunrise pentatonic swells
+ * Strictly silent until the user explicitly toggles Sound On.
  */
-class LanternAudioEngine {
+class AnimeSoundscapeEngine {
   private ctx: AudioContext | null = null;
   private enabled = false;
-  private lastPlayedAt = 0;
+  private rainGain: GainNode | null = null;
+  private rainFilter: BiquadFilterNode | null = null;
+  private lastChimeAt = 0;
 
   isEnabled(): boolean {
     return this.enabled;
@@ -18,75 +23,143 @@ class LanternAudioEngine {
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return false;
+
       if (!this.ctx) {
         this.ctx = new AudioCtx();
+        this.setupRainLoop(this.ctx);
       }
       if (this.ctx.state === 'suspended') {
         void this.ctx.resume();
       }
       this.enabled = true;
-      this.playWarmChord(293.66); // Soft D4 pentatonic welcome
+      this.playActChime(329.63);
       return true;
     }
 
     this.enabled = false;
+    if (this.rainGain && this.ctx) {
+      this.rainGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.12);
+    }
     return false;
   }
 
-  playActChime(frequencyHz: number): void {
+  private setupRainLoop(ctx: AudioContext): void {
+    const bufferSize = ctx.sampleRate * 2;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let b0 = 0;
+    let b1 = 0;
+    let b2 = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.95 * b2 + white * 0.048;
+      data[i] = (b0 + b1 + b2 + white * 0.018) * 0.45;
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1100;
+    filter.Q.value = 0.7;
+
+    const gain = ctx.createGain();
+    gain.gain.value = 0.0001;
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+
+    this.rainFilter = filter;
+    this.rainGain = gain;
+  }
+
+  public setRainLevel(intensity: number): void {
+    if (!this.enabled || !this.ctx || !this.rainGain || !this.rainFilter || document.hidden) return;
+    const clamped = Math.max(0, Math.min(1, intensity));
+    const targetGain = 0.002 + clamped * 0.045;
+    this.rainGain.gain.setTargetAtTime(targetGain, this.ctx.currentTime, 0.15);
+    this.rainFilter.frequency.setTargetAtTime(850 + clamped * 1100, this.ctx.currentTime, 0.2);
+  }
+
+  public playFootstep(isWet: boolean): void {
     if (!this.enabled || !this.ctx || document.hidden) return;
-    const now = performance.now();
-    if (now - this.lastPlayedAt < 420) return;
-    this.lastPlayedAt = now;
-    this.playWarmChord(frequencyHz);
-  }
-
-  playTick(): void {
-    if (!this.enabled || !this.ctx || document.hidden) return;
-    this.playNote(587.33, 0.14, 0.018);
-  }
-
-  private playWarmChord(rootHz: number): void {
-    // Gentle Ghibli-like pentatonic fifth bloom
-    this.playNote(rootHz, 0.9, 0.032);
-    window.setTimeout(() => {
-      if (this.enabled) this.playNote(rootHz * 1.498, 0.75, 0.02);
-    }, 95);
-  }
-
-  private playNote(freq: number, durationSec: number, peakGain: number): void {
-    if (!this.ctx) return;
     const now = this.ctx.currentTime;
 
+    // Low boot heel thud
     const osc = this.ctx.createOscillator();
-    const overtone = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
-    const overtoneGain = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(isWet ? 125 : 98, now);
+    osc.frequency.exponentialRampToValueAtTime(38, now + 0.065);
 
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.08);
+
+    // Subtle brass hip-lantern clink on every few steps
+    if (Math.random() < 0.35) {
+      const clink = this.ctx.createOscillator();
+      const clinkGain = this.ctx.createGain();
+      clink.type = 'sine';
+      clink.frequency.setValueAtTime(2480 + Math.random() * 240, now);
+      clinkGain.gain.setValueAtTime(0.0001, now);
+      clinkGain.gain.exponentialRampToValueAtTime(0.005, now + 0.005);
+      clinkGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+      clink.connect(clinkGain);
+      clinkGain.connect(this.ctx.destination);
+      clink.start(now);
+      clink.stop(now + 0.07);
+    }
+  }
+
+  public playActChime(freq: number): void {
+    if (!this.enabled || !this.ctx || document.hidden) return;
+    const nowMs = performance.now();
+    if (nowMs - this.lastChimeAt < 400) return;
+    this.lastChimeAt = nowMs;
+
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, now);
 
-    overtone.type = 'triangle';
-    overtone.frequency.setValueAtTime(freq * 2, now);
-
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.045);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-    overtoneGain.gain.setValueAtTime(0.0001, now);
-    overtoneGain.gain.exponentialRampToValueAtTime(peakGain * 0.18, now + 0.03);
-    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.6);
+    gain.gain.exponentialRampToValueAtTime(0.028, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
 
     osc.connect(gain);
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(gain);
     gain.connect(this.ctx.destination);
-
     osc.start(now);
-    overtone.start(now);
-    osc.stop(now + durationSec + 0.05);
-    overtone.stop(now + durationSec + 0.05);
+    osc.stop(now + 0.9);
+  }
+
+  public playTick(): void {
+    if (!this.enabled || !this.ctx || document.hidden) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.016, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.1);
   }
 }
 
-export const glassAudio = new LanternAudioEngine();
+export const glassAudio = new AnimeSoundscapeEngine();

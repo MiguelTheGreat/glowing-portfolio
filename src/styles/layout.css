@@ -4,11 +4,19 @@
   min-height: 100svh;
 }
 
-.storybook-canvas {
+.blackout-stage-3d {
   position: fixed;
   inset: 0;
   z-index: var(--z-canvas);
   pointer-events: none;
+}
+
+.mobile-pc-gate {
+  display: none;
+}
+
+.desktop-experience {
+  display: block;
 }
 
 .story-main {
@@ -26,13 +34,7 @@
   width: 100%;
   height: 2.5px;
   z-index: calc(var(--z-chrome) + 2);
-  background: linear-gradient(
-    90deg,
-    #e88c54 0%,
-    #7edcd0 32%,
-    #9ab3db 58%,
-    #f5c06b 100%
-  );
+  background: linear-gradient(90deg, #e88c54 0%, #7ca2cc 48%, #f5c06b 100%);
   transform-origin: 0 50%;
   transform: scaleX(0);
   pointer-events: none;
@@ -49,12 +51,12 @@
 }
 
 .chrome-header.is-dark {
-  background: linear-gradient(180deg, rgba(16, 14, 22, 0.52) 0%, rgba(16, 14, 22, 0) 100%);
+  background: linear-gradient(180deg, rgba(12, 14, 22, 0.56) 0%, rgba(12, 14, 22, 0) 100%);
   color: var(--ink-dark);
 }
 
 .chrome-header.is-light {
-  background: rgba(250, 244, 232, 0.84);
+  background: rgba(250, 244, 232, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ink-light);
@@ -82,10 +84,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .telemetry-dot {
@@ -93,10 +95,6 @@
   height: 6px;
   border-radius: 999px;
   background: var(--lantern-gold);
-}
-
-.telemetry-wave {
-  font-weight: 600;
 }
 
 .chrome-actions {
@@ -201,94 +199,76 @@
 }
 
 /* =========================================================
-   The 5-Act Open-Space Lantern Short Film (Zero Boxes!)
+   2.5D Blackout Runner Scroll Track & Cinema Overlays
    ========================================================= */
-.lantern-film {
+.blackout-run-track {
   position: relative;
+  width: 100%;
 }
 
-.film-act {
-  position: relative;
-  min-height: 155vh;
-  min-height: 155svh;
-  padding: clamp(112px, 14vh, 160px) clamp(24px, 7vw, 108px) clamp(96px, 14vh, 160px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(96px, 22vh, 210px);
+.route-zone-anchor {
+  height: 120vh;
+  height: 120svh;
+  pointer-events: none;
 }
 
-.film-act.tone-dark {
+.cinema-opening-overlay {
+  position: fixed;
+  left: clamp(28px, 5vw, 72px);
+  top: clamp(74px, 9vh, 102px);
+  max-width: 470px;
+  z-index: 24;
   color: var(--ink-dark);
 }
 
-.film-act.tone-light {
-  color: var(--ink-light);
-  min-height: 105vh;
-  min-height: 105svh;
-  padding-top: clamp(220px, 34vh, 320px);
-}
-
-.film-opening {
-  max-width: 620px;
-  min-height: 76vh;
-  min-height: 76svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.film-kicker,
-.act-stamp {
-  margin: 0 0 18px;
+.cinema-kicker {
+  margin: 0 0 14px;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
-  font-size: 0.78rem;
+  gap: 8px;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.82;
+  color: var(--lantern-gold);
 }
 
-.film-title {
-  margin: 0 0 22px;
+.cinema-title {
+  margin: 0 0 16px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3.6rem, 8.2vw, 6.8rem);
+  font-size: clamp(3.2rem, 6.4vw, 5.4rem);
   line-height: 0.96;
   letter-spacing: -0.02em;
-  text-shadow: 0 8px 34px rgba(14, 10, 18, 0.35);
+  text-shadow: 0 8px 34px rgba(10, 10, 18, 0.55);
 }
 
-.film-title em {
+.cinema-title em {
   font-style: italic;
   color: var(--lantern-gold);
 }
 
-.film-subtitle {
-  margin: 0 0 34px;
-  max-width: 46ch;
-  font-size: clamp(1.06rem, 1.45vw, 1.24rem);
+.cinema-lead {
+  margin: 0 0 26px;
+  font-size: 1.04rem;
   color: var(--ink-dark-muted);
-  text-shadow: 0 2px 16px rgba(14, 10, 18, 0.35);
+  text-shadow: 0 2px 18px rgba(10, 10, 18, 0.65);
 }
 
-.film-opening-actions {
+.cinema-opening-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .btn-lantern {
-  padding: 12px 24px;
+  padding: 11px 22px;
   border-radius: 999px;
   border: 1px solid var(--lantern-gold);
   background: var(--lantern-gold);
-  color: #1c130e;
-  font-size: 0.92rem;
+  color: #1a120d;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 180ms ease, opacity 180ms ease;
@@ -300,13 +280,14 @@
 }
 
 .btn-whisper {
-  padding: 11px 20px;
+  padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid var(--hairline-dark);
-  background: rgba(16, 14, 22, 0.24);
+  background: rgba(14, 15, 22, 0.36);
   color: var(--ink-dark);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color 180ms ease, transform 180ms ease;
 }
@@ -316,90 +297,92 @@
   transform: translateY(-1px);
 }
 
-/* Open-space poetic stanzas — strictly zero borders or cards */
-.act-stanzas {
+.cinema-caption-bar {
+  position: fixed;
+  left: clamp(20px, 4vw, 48px);
+  right: clamp(52px, 6vw, 84px);
+  bottom: 22px;
+  z-index: 26;
   display: flex;
-  flex-direction: column;
-  gap: clamp(140px, 30vh, 260px);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
 }
 
-.story-stanza {
-  max-width: 540px;
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+.cinema-caption-bar.is-dark {
+  background: rgba(12, 15, 23, 0.64);
+  border: 1px solid rgba(245, 192, 107, 0.24);
+  color: var(--ink-dark);
 }
 
-.story-stanza.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
+.cinema-caption-bar.is-light {
+  background: rgba(250, 244, 232, 0.84);
+  border: 1px solid var(--hairline-light);
+  color: var(--ink-light);
 }
 
-.film-act.align-left .story-stanza {
-  margin-right: auto;
-}
-
-.film-act.align-right .story-stanza {
-  margin-left: auto;
-}
-
-.film-act.align-center .story-stanza {
-  margin: 0 auto;
-  text-align: center;
-  max-width: 680px;
-}
-
-.film-act.align-center .act-stamp {
-  justify-content: center;
-}
-
-.stanza-heading {
-  margin: 0 0 18px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.25rem, 4.6vw, 3.85rem);
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-}
-
-.film-act.tone-dark .stanza-heading {
-  text-shadow: 0 6px 28px rgba(10, 12, 20, 0.45);
-}
-
-.stanza-heading em {
-  font-style: italic;
-}
-
-.film-act.tone-dark .stanza-heading em {
+.caption-zone {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
   color: var(--lantern-gold);
 }
 
-.film-act.tone-light .stanza-heading em {
+.cinema-caption-bar.is-light .caption-zone {
   color: var(--accent-dawn-ink);
 }
 
-.stanza-body {
+.climax-tag {
+  margin-left: 8px;
+  color: #ff9c63;
+}
+
+.caption-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.08;
+}
+
+.caption-detail {
   margin: 0;
-  font-size: clamp(1.04rem, 1.35vw, 1.18rem);
-  line-height: 1.72;
+  font-size: 0.88rem;
+  opacity: 0.84;
+  max-width: 64ch;
 }
 
-.film-act.tone-dark .stanza-body {
-  color: var(--ink-dark-muted);
-  text-shadow: 0 2px 18px rgba(10, 12, 20, 0.55);
+.caption-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-.film-act.tone-light .stanza-body {
-  color: var(--ink-light-muted);
+.btn-caption-inspect {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--lantern-gold);
+  background: rgba(245, 192, 107, 0.14);
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
-.stanza-whisper {
-  margin: 24px 0 0;
-  font-size: 0.84rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.72;
+.btn-caption-inspect:hover {
+  background: var(--lantern-gold);
+  color: #1a120d;
+  transform: translateY(-1px);
 }
 
 /* =========================================================
@@ -786,7 +769,13 @@
 .resume-top-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resume-top-actions .btn-primary,
+.dialog-close-btn {
+  white-space: nowrap;
 }
 
 .ats-document {
@@ -856,44 +845,64 @@
 }
 
 /* =========================================================
-   Mobile Adaptation (< 800px)
+   Mobile (< 800px): Dedicated "Open on PC" Experience Gate
    ========================================================= */
 @media (max-width: 799px) {
-  .chrome-telemetry,
-  .chapter-dots {
+  .desktop-experience {
     display: none;
   }
 
-  .film-act {
-    min-height: 120vh;
-    min-height: 120svh;
-    padding: 230px 22px 84px;
-    gap: 84px;
+  .mobile-pc-gate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 32px 24px;
+    background: radial-gradient(circle at 75% 22%, rgba(232, 140, 84, 0.22), transparent 52%),
+      linear-gradient(180deg, #1b1526 0%, #0d121d 100%);
+    color: var(--ink-dark);
   }
 
-  .film-opening {
-    min-height: 62vh;
-    min-height: 62svh;
+  .mobile-gate-inner {
+    max-width: 440px;
   }
 
-  .film-act.align-left .story-stanza,
-  .film-act.align-right .story-stanza,
-  .film-act.align-center .story-stanza {
-    margin: 0;
-    text-align: left;
+  .mobile-gate-kicker {
+    margin: 0 0 14px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lantern-gold);
   }
 
-  .film-act.align-center .act-stamp {
-    justify-content: flex-start;
+  .mobile-gate-title {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 10vw, 3.2rem);
+    line-height: 1.02;
   }
 
-  .act-stanzas {
-    gap: 96px;
+  .mobile-gate-title em {
+    font-style: italic;
+    color: var(--lantern-gold);
   }
 
-  .archive-row,
-  .credentials-grid,
-  .skills-columns {
-    grid-template-columns: 1fr;
+  .mobile-gate-copy {
+    margin: 0 0 28px;
+    font-size: 0.98rem;
+    color: var(--ink-dark-muted);
+    line-height: 1.65;
+  }
+
+  .mobile-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 }

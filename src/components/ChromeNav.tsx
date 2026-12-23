@@ -4,9 +4,8 @@ import { PROFILE } from '../data/portfolio';
 import { scrollToSection } from '../lib/scrollEngine';
 
 interface ChromeNavProps {
-  activeChapterId: string;
-  activeTime: string;
-  activeLabel: string;
+  activeZoneId: string;
+  activeZoneLabel: string;
   isDarkTheme: boolean;
   audioEnabled: boolean;
   onToggleAudio: () => void;
@@ -14,9 +13,8 @@ interface ChromeNavProps {
 }
 
 export function ChromeNav({
-  activeChapterId,
-  activeTime,
-  activeLabel,
+  activeZoneId,
+  activeZoneLabel,
   isDarkTheme,
   audioEnabled,
   onToggleAudio,
@@ -53,11 +51,11 @@ export function ChromeNav({
       <header className={`chrome-header ${isDarkTheme ? 'is-dark' : 'is-light'}`}>
         <div className="chrome-inner">
           <a
-            href="#act-dusk"
+            href="#zone-overpass"
             className="chrome-wordmark"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('act-dusk');
+              scrollToSection('zone-overpass');
             }}
           >
             {PROFILE.wordmark}
@@ -65,8 +63,7 @@ export function ChromeNav({
 
           <div className="chrome-telemetry" aria-live="polite">
             <span className="telemetry-dot" aria-hidden="true" />
-            <span className="tabular-num telemetry-wave">{activeTime}</span>
-            <span className="telemetry-title">{activeLabel}</span>
+            <span className="telemetry-title">{activeZoneLabel}</span>
           </div>
 
           <nav className="chrome-actions" aria-label="Quick navigation">
@@ -88,7 +85,7 @@ export function ChromeNav({
               className={`chrome-audio-btn ${audioEnabled ? 'is-on' : ''}`}
               onClick={onToggleAudio}
               aria-pressed={audioEnabled}
-              title={audioEnabled ? 'Mute lantern audio' : 'Enable optional lantern audio'}
+              title={audioEnabled ? 'Mute rain & footstep soundscape' : 'Enable optional rain & footstep soundscape'}
             >
               <span className="audio-dot" aria-hidden="true" />
               <span>{audioEnabled ? 'Sound On' : 'Sound Off'}</span>
@@ -99,10 +96,10 @@ export function ChromeNav({
 
       <nav
         className={`chapter-dots ${isDarkTheme ? 'is-dark' : 'is-light'}`}
-        aria-label="Story acts"
+        aria-label="Route zones"
       >
         {CHAPTERS.map((chapter) => {
-          const isCurrent = chapter.id === activeChapterId;
+          const isCurrent = chapter.id === activeZoneId;
           return (
             <button
               key={chapter.id}
@@ -111,12 +108,22 @@ export function ChromeNav({
               onClick={() => scrollToSection(chapter.id)}
               aria-label={`Jump to ${chapter.label}`}
               aria-current={isCurrent ? 'location' : undefined}
-              title={`${chapter.time} — ${chapter.label}`}
+              title={`${chapter.label} — ${chapter.zone}`}
             >
               <span className="chapter-dot" aria-hidden="true" />
             </button>
           );
         })}
+        <button
+          type="button"
+          className={`chapter-dot-btn ${activeZoneId === 'open-studio' ? 'is-active' : ''}`}
+          onClick={() => scrollToSection('open-studio')}
+          aria-label="Jump to Full Archive & Resume"
+          aria-current={activeZoneId === 'open-studio' ? 'location' : undefined}
+          title="Full Archive & ATS Resume"
+        >
+          <span className="chapter-dot" aria-hidden="true" />
+        </button>
       </nav>
     </>
   );
