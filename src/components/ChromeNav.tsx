@@ -5,7 +5,7 @@ import { scrollToSection } from '../lib/scrollEngine';
 
 interface ChromeNavProps {
   activeChapterId: string;
-  activeWavelength: string;
+  activeTime: string;
   activeLabel: string;
   isDarkTheme: boolean;
   audioEnabled: boolean;
@@ -15,7 +15,7 @@ interface ChromeNavProps {
 
 export function ChromeNav({
   activeChapterId,
-  activeWavelength,
+  activeTime,
   activeLabel,
   isDarkTheme,
   audioEnabled,
@@ -24,7 +24,6 @@ export function ChromeNav({
 }: ChromeNavProps) {
   const progressRef = useRef<HTMLDivElement | null>(null);
 
-  // Progressive fallback for browsers lacking CSS animation-timeline: scroll()
   useEffect(() => {
     if (typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()')) {
       return;
@@ -54,11 +53,11 @@ export function ChromeNav({
       <header className={`chrome-header ${isDarkTheme ? 'is-dark' : 'is-light'}`}>
         <div className="chrome-inner">
           <a
-            href="#beat-hook"
+            href="#act-dusk"
             className="chrome-wordmark"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('beat-hook');
+              scrollToSection('act-dusk');
             }}
           >
             {PROFILE.wordmark}
@@ -66,7 +65,7 @@ export function ChromeNav({
 
           <div className="chrome-telemetry" aria-live="polite">
             <span className="telemetry-dot" aria-hidden="true" />
-            <span className="tabular-num telemetry-wave">{activeWavelength}</span>
+            <span className="tabular-num telemetry-wave">{activeTime}</span>
             <span className="telemetry-title">{activeLabel}</span>
           </div>
 
@@ -79,7 +78,7 @@ export function ChromeNav({
                 scrollToSection('open-studio');
               }}
             >
-              Archive
+              Work
             </a>
             <button type="button" className="chrome-link" onClick={onOpenResume}>
               Resume
@@ -89,10 +88,10 @@ export function ChromeNav({
               className={`chrome-audio-btn ${audioEnabled ? 'is-on' : ''}`}
               onClick={onToggleAudio}
               aria-pressed={audioEnabled}
-              title={audioEnabled ? 'Mute Glass Resonance audio' : 'Enable optional Glass Resonance audio'}
+              title={audioEnabled ? 'Mute lantern audio' : 'Enable optional lantern audio'}
             >
               <span className="audio-dot" aria-hidden="true" />
-              <span className="audio-label">{audioEnabled ? 'Sound On' : 'Sound Off'}</span>
+              <span>{audioEnabled ? 'Sound On' : 'Sound Off'}</span>
             </button>
           </nav>
         </div>
@@ -100,7 +99,7 @@ export function ChromeNav({
 
       <nav
         className={`chapter-dots ${isDarkTheme ? 'is-dark' : 'is-light'}`}
-        aria-label="Story chapters"
+        aria-label="Story acts"
       >
         {CHAPTERS.map((chapter) => {
           const isCurrent = chapter.id === activeChapterId;
@@ -110,9 +109,9 @@ export function ChromeNav({
               type="button"
               className={`chapter-dot-btn ${isCurrent ? 'is-active' : ''}`}
               onClick={() => scrollToSection(chapter.id)}
-              aria-label={`Jump to ${chapter.wavelength} ${chapter.title}`}
+              aria-label={`Jump to ${chapter.label}`}
               aria-current={isCurrent ? 'location' : undefined}
-              title={`${chapter.wavelength} — ${chapter.title}`}
+              title={`${chapter.time} — ${chapter.label}`}
             >
               <span className="chapter-dot" aria-hidden="true" />
             </button>

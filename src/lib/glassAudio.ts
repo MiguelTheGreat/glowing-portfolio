@@ -1,8 +1,8 @@
 /**
- * Opt-in procedural Web Audio "Glass Resonance" engine.
- * Never auto-plays: AudioContext is created strictly after an explicit user toggle.
+ * Opt-in procedural Web Audio "Lantern & Rain" harmonic soundscape.
+ * Stays completely silent until the visitor explicitly clicks Sound On.
  */
-class GlassAudioEngine {
+class LanternAudioEngine {
   private ctx: AudioContext | null = null;
   private enabled = false;
   private lastPlayedAt = 0;
@@ -14,7 +14,9 @@ class GlassAudioEngine {
   toggle(): boolean {
     if (!this.enabled) {
       if (typeof window === 'undefined') return false;
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return false;
       if (!this.ctx) {
         this.ctx = new AudioCtx();
@@ -23,7 +25,7 @@ class GlassAudioEngine {
         void this.ctx.resume();
       }
       this.enabled = true;
-      this.playTone(523.25, 0.24, 0.045); // Gentle C5 confirmation chime
+      this.playWarmChord(293.66); // Soft D4 pentatonic welcome
       return true;
     }
 
@@ -31,53 +33,60 @@ class GlassAudioEngine {
     return false;
   }
 
-  playLensChime(frequencyHz: number): void {
+  playActChime(frequencyHz: number): void {
     if (!this.enabled || !this.ctx || document.hidden) return;
     const now = performance.now();
-    if (now - this.lastPlayedAt < 260) return;
+    if (now - this.lastPlayedAt < 420) return;
     this.lastPlayedAt = now;
-    this.playTone(frequencyHz, 0.32, 0.038);
+    this.playWarmChord(frequencyHz);
   }
 
   playTick(): void {
     if (!this.enabled || !this.ctx || document.hidden) return;
-    this.playTone(880, 0.08, 0.02);
+    this.playNote(587.33, 0.14, 0.018);
   }
 
-  private playTone(freq: number, durationSec: number, peakGain: number): void {
+  private playWarmChord(rootHz: number): void {
+    // Gentle Ghibli-like pentatonic fifth bloom
+    this.playNote(rootHz, 0.9, 0.032);
+    window.setTimeout(() => {
+      if (this.enabled) this.playNote(rootHz * 1.498, 0.75, 0.02);
+    }, 95);
+  }
+
+  private playNote(freq: number, durationSec: number, peakGain: number): void {
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
 
-    const oscFundamental = this.ctx.createOscillator();
-    const oscHarmonic = this.ctx.createOscillator();
+    const osc = this.ctx.createOscillator();
+    const overtone = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
-    const harmonicGain = this.ctx.createGain();
+    const overtoneGain = this.ctx.createGain();
 
-    oscFundamental.type = 'sine';
-    oscFundamental.frequency.setValueAtTime(freq, now);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
 
-    // Subtle glass-like crystalline overtone
-    oscHarmonic.type = 'triangle';
-    oscHarmonic.frequency.setValueAtTime(freq * 2.003, now);
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 2, now);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.018);
+    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.045);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
 
-    harmonicGain.gain.setValueAtTime(0.0001, now);
-    harmonicGain.gain.exponentialRampToValueAtTime(peakGain * 0.22, now + 0.012);
-    harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.65);
+    overtoneGain.gain.setValueAtTime(0.0001, now);
+    overtoneGain.gain.exponentialRampToValueAtTime(peakGain * 0.18, now + 0.03);
+    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.6);
 
-    oscFundamental.connect(gain);
-    oscHarmonic.connect(harmonicGain);
-    harmonicGain.connect(gain);
+    osc.connect(gain);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(gain);
     gain.connect(this.ctx.destination);
 
-    oscFundamental.start(now);
-    oscHarmonic.start(now);
-    oscFundamental.stop(now + durationSec + 0.02);
-    oscHarmonic.stop(now + durationSec + 0.02);
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + durationSec + 0.05);
+    overtone.stop(now + durationSec + 0.05);
   }
 }
 
-export const glassAudio = new GlassAudioEngine();
+export const glassAudio = new LanternAudioEngine();

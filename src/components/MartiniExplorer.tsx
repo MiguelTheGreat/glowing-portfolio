@@ -51,14 +51,14 @@ export function MartiniExplorer({ onInspectProject, onOpenResume }: MartiniExplo
         <div className="explorer-header">
           <div>
             <p className="eyebrow">
-              <span className="tabular-num">700nm</span>
+              <span>Epilogue</span>
               <span aria-hidden="true">·</span>
-              <span>The Open Studio</span>
+              <span>The Morning Desk</span>
             </p>
-            <h2 className="explorer-title">Explore the Complete Archive</h2>
+            <h2 className="explorer-title">The Work Behind the Light</h2>
             <p className="explorer-lead">
-              Every chapter above lives in real code and silicon. Filter all nine projects below, inspect technical
-              notes, or open the printable ATS resume.
+              Every chapter in the lantern’s journey comes from real silicon, code, and late nights at DLSU–Manila.
+              Filter all nine works below, read engineering notes, or open the printable ATS resume.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export function MartiniExplorer({ onInspectProject, onOpenResume }: MartiniExplo
           {visibleProjects.map((project) => (
             <article key={project.id} className="archive-row">
               <div className="archive-row-wave">
-                <span className="tabular-num">{project.wavelength}</span>
+                <span>{project.categoryLabel}</span>
                 <span className="archive-lens-tag">{project.status}</span>
               </div>
 
@@ -210,7 +210,7 @@ export function MartiniExplorer({ onInspectProject, onOpenResume }: MartiniExplo
 
           <div className="footer-colophon">
             <span>© {new Date().getFullYear()} {PROFILE.fullName}</span>
-            <span>Anatomy of a Glow · 380nm → 700nm</span>
+            <span>The Paper Lantern · Copper Dusk to Morning Light</span>
           </div>
         </footer>
       </div>

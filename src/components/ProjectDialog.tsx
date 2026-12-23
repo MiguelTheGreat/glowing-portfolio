@@ -58,9 +58,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
         <div className="dialog-surface">
           <div className="dialog-top">
             <p className="eyebrow">
-              <span className="tabular-num">{project.wavelength}</span>
-              <span aria-hidden="true">·</span>
-              <span>{project.lens}</span>
+              <span>{project.categoryLabel}</span>
               <span aria-hidden="true">·</span>
               <span>{project.status}</span>
             </p>

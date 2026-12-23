@@ -1,41 +1,32 @@
 :root {
-  /* Typography: Expressive Editorial Serif + Warm Humanist Sans */
+  /* Expressive Editorial Serif + Warm Humanist Sans */
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, sans-serif;
 
-  /* Light-to-Dark-to-Glow Narrative Palette */
-  --bg-daylight: #f6f4ef;
-  --bg-dusk: #171b24;
-  --bg-obsidian: #0e1116;
-  --bg-glass-chamber: #10111a;
-  --bg-warm-charcoal: #171310;
-  --bg-dawn: #f8efe2;
-  --bg-studio: #faf6ee;
+  /* Morning Epilogue & Nocturnal Storybook Tokens */
+  --bg-dusk-fallback: #1e1628;
+  --bg-studio: #faf4e8;
 
-  /* High-Contrast Ink & Muted Tokens (>= 4.5:1 AA) */
-  --ink-light: #161618;
-  --ink-light-muted: #4b4b52;
-  --ink-dark: #f4f1ea;
-  --ink-dark-muted: #b8bac4;
+  /* High-Contrast Ink Tokens (>= 4.5:1 WCAG AA) */
+  --ink-light: #1a1614;
+  --ink-light-muted: #524943;
+  --ink-dark: #fbf6ec;
+  --ink-dark-muted: rgba(251, 246, 236, 0.84);
 
-  /* Spectral Accents (380nm -> 700nm) */
-  --accent-silicon: #8fb8ff;
-  --accent-sovereignty: #58d5c9;
-  --accent-materiality: #b8abff;
-  --accent-warmth: #e8a85a;
-  --accent-dawn-ink: #8f4e16;
+  /* Lantern Warm Accents */
+  --lantern-gold: #f5c06b;
+  --lantern-amber: #e68c4c;
+  --accent-dawn-ink: #8f4719;
 
   /* Hairlines & Radii */
-  --hairline-light: rgba(22, 22, 24, 0.14);
-  --hairline-dark: rgba(244, 241, 234, 0.15);
+  --hairline-light: rgba(26, 22, 20, 0.14);
+  --hairline-dark: rgba(251, 246, 236, 0.22);
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
 
   /* Z-Layers */
-  --z-backdrop: 1;
-  --z-canvas: 6;
-  --z-stage: 10;
+  --z-canvas: 2;
   --z-content: 18;
   --z-chrome: 40;
 }
@@ -47,8 +38,8 @@
 }
 
 html {
-  background-color: var(--bg-daylight);
-  color: var(--ink-light);
+  background-color: var(--bg-dusk-fallback);
+  color: var(--ink-dark);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -57,7 +48,7 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .tabular-num {
@@ -82,7 +73,7 @@ body {
   left: 16px;
   z-index: 100;
   background: var(--ink-light);
-  color: var(--bg-daylight);
+  color: var(--bg-studio);
   padding: 10px 16px;
   border-radius: 999px;
   text-decoration: none;
@@ -101,6 +92,6 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-warmth);
+  outline: 2px solid var(--lantern-gold);
   outline-offset: 3px;
 }
